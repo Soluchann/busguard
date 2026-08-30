@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>BusGuard — Edge AI Monitor</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <header class="top">
+      <div class="brand">
+        <span class="mark">■</span>
+        <div>
+          <strong>BUSGUARD</strong>
+          <span class="sub">Edge AI · Ingest → Process → Hailo → Output</span>
+        </div>
+      </div>
+      <div class="meta">
+        <span id="bus-id">BUS-001</span>
+        <span id="backend" class="pill mock">MOCK</span>
+        <span id="clock">00:00:00</span>
+      </div>
+    </header>
+
+    <main class="grid">
+      <section class="panel" id="safety">
+        <header>
+          <h1>Student Safety</h1>
+          <p>8 analog · live YUV capture · activity / gesture</p>
+          <span class="stat" id="safety-stat">—</span>
+        </header>
+        <div class="mosaic" id="safety-mosaic"></div>
+      </section>
+
+      <section class="panel" id="review">
+        <header>
+          <h1>Edge Reviewing</h1>
+          <p>cam 9 · 720p recorded file · stop-arm event</p>
+          <span class="stat" id="review-stat">IDLE</span>
+        </header>
+        <div class="hero">
+          <img id="cam-9" alt="Camera 9" />
+          <div class="hero-actions">
+            <button id="btn-violation" type="button">Trigger stop-arm (pass)</button>
+            <button id="btn-clean" class="ghost" type="button">Trigger stop-arm (clean)</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel" id="alpr">
+        <header>
+          <h1>ALPR</h1>
+          <p>cams 10–11 · live RTSP decode · plate OCR</p>
+          <span class="stat" id="alpr-stat">—</span>
+        </header>
+        <div class="alpr-cams">
+          <img id="cam-10" alt="Camera 10" />
+          <img id="cam-11" alt="Camera 11" />
+        </div>
+        <ul class="plates" id="plates"></ul>
+      </section>
+    </main>
+
+    <section class="log-panel">
+      <h2>Event log</h2>
+      <ol id="events"></ol>
+    </section>
+
+    <script src="/static/app.js"></script>
+  </body>
+</html>

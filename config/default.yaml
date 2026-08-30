@@ -1,0 +1,128 @@
+bus_id: BUS-001
+
+inference:
+  # Switch to hailo when the chip and HEFs are on the box.
+  backend: mock
+  hailo:
+    device: auto
+    models:
+      activity:
+        hef: /opt/hailo/hefs/activity.hef
+        width: 640
+        height: 640
+        format: rgb
+      vehicle:
+        hef: /opt/hailo/hefs/vehicle.hef
+        width: 640
+        height: 640
+        format: rgb
+      plate:
+        hef: /opt/hailo/hefs/plate.hef
+        width: 640
+        height: 640
+        format: rgb
+      ocr:
+        hef: /opt/hailo/hefs/ocr.hef
+        width: 256
+        height: 64
+        format: gray
+
+runtime:
+  tick_hz: 10
+  jpeg_quality: 70
+  thumbnail_width: 320
+  ring_seconds: 8
+  stop_arm_review_seconds: 6
+  event_log: data/events.jsonl
+
+cameras:
+  - id: cam_1
+    use_case: student_safety
+    ingest: analog
+    mock: true
+    width: 640
+    height: 360
+    fps: 10
+    device: /dev/video0
+  - id: cam_2
+    use_case: student_safety
+    ingest: analog
+    mock: true
+    width: 640
+    height: 360
+    fps: 10
+    device: /dev/video1
+  - id: cam_3
+    use_case: student_safety
+    ingest: analog
+    mock: true
+    width: 640
+    height: 360
+    fps: 10
+    device: /dev/video2
+  - id: cam_4
+    use_case: student_safety
+    ingest: analog
+    mock: true
+    width: 640
+    height: 360
+    fps: 10
+    device: /dev/video3
+  - id: cam_5
+    use_case: student_safety
+    ingest: analog
+    mock: true
+    width: 640
+    height: 360
+    fps: 10
+    device: /dev/video4
+  - id: cam_6
+    use_case: student_safety
+    ingest: analog
+    mock: true
+    width: 640
+    height: 360
+    fps: 10
+    device: /dev/video5
+  - id: cam_7
+    use_case: student_safety
+    ingest: analog
+    mock: true
+    width: 640
+    height: 360
+    fps: 10
+    device: /dev/video6
+  - id: cam_8
+    use_case: student_safety
+    ingest: analog
+    mock: true
+    width: 640
+    height: 360
+    fps: 10
+    device: /dev/video7
+  - id: cam_9
+    use_case: edge_reviewing
+    ingest: file
+    mock: true
+    width: 1280
+    height: 720
+    fps: 15
+    path: mocks/stop_arm_pass.mp4
+  - id: cam_10
+    use_case: alpr
+    ingest: rtsp
+    mock: true
+    width: 1280
+    height: 720
+    fps: 10
+    uri: rtsp://192.168.1.20/stream
+    path: mocks/alpr_cam_10.mp4
+  - id: cam_11
+    use_case: alpr
+    ingest: rtsp
+    mock: true
+    width: 1280
+    height: 720
+    fps: 10
+    uri: rtsp://192.168.1.21/stream
+    path: mocks/alpr_cam_11.mp4

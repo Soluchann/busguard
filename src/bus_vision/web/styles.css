@@ -1,0 +1,169 @@
+:root {
+  --bg: #090c10;
+  --panel: #12171d;
+  --line: #243040;
+  --ink: #e8eef4;
+  --muted: #8b9aab;
+  --amber: #e8a317;
+  --green: #3ddc97;
+  --red: #ff5c5c;
+  --cyan: #5cc8ff;
+  --idle: #6d7c8c;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; min-height: 100%; }
+body {
+  font-family: "Segoe UI", "Helvetica Neue", sans-serif;
+  background:
+    radial-gradient(1200px 500px at 10% -10%, #1a2430 0%, transparent 50%),
+    var(--bg);
+  color: var(--ink);
+}
+
+.top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 22px 10px;
+  border-bottom: 1px solid var(--line);
+}
+.brand { display: flex; gap: 12px; align-items: center; }
+.mark { color: var(--amber); font-size: 18px; }
+.brand strong { letter-spacing: 0.18em; font-size: 15px; display: block; }
+.sub { color: var(--muted); font-size: 12px; }
+.meta { display: flex; gap: 12px; align-items: center; font-variant-numeric: tabular-nums; }
+.pill {
+  border: 1px solid var(--line);
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 11px;
+  letter-spacing: 0.12em;
+}
+.pill.mock { color: var(--amber); border-color: #5a4310; }
+.pill.hailo { color: var(--green); border-color: #1e5a3c; }
+
+.grid {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr 0.95fr;
+  gap: 14px;
+  padding: 14px 22px;
+}
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 12px;
+  min-height: 420px;
+}
+.panel header {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 4px 10px;
+  margin-bottom: 10px;
+}
+.panel h1 { font-size: 15px; margin: 0; letter-spacing: 0.04em; }
+.panel header p { grid-column: 1; margin: 0; color: var(--muted); font-size: 12px; }
+.stat {
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  color: var(--idle);
+  align-self: start;
+}
+
+.mosaic {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+}
+.mosaic figure {
+  margin: 0;
+  background: #000;
+  border-radius: 6px;
+  overflow: hidden;
+  border: 1px solid #1b242e;
+  position: relative;
+}
+.mosaic img, .hero img, .alpr-cams img {
+  width: 100%;
+  display: block;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  background: #000;
+}
+.mosaic figcaption, .cam-tag {
+  position: absolute;
+  left: 6px;
+  bottom: 4px;
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  color: #d7e0ea;
+  text-shadow: 0 1px 2px #000;
+}
+
+.hero img { border-radius: 8px; border: 1px solid #1b242e; }
+.hero-actions { display: flex; gap: 8px; margin-top: 10px; }
+button {
+  background: var(--amber);
+  color: #1a1204;
+  border: 0;
+  border-radius: 8px;
+  padding: 8px 12px;
+  font-weight: 650;
+  cursor: pointer;
+}
+button.ghost {
+  background: transparent;
+  color: var(--ink);
+  border: 1px solid var(--line);
+}
+button:disabled { opacity: 0.5; cursor: wait; }
+
+.alpr-cams { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.alpr-cams img { border-radius: 6px; border: 1px solid #1b242e; }
+.plates { list-style: none; margin: 10px 0 0; padding: 0; }
+.plates li {
+  display: flex;
+  justify-content: space-between;
+  font-family: ui-monospace, "SF Mono", Menlo, monospace;
+  border-bottom: 1px dashed #243040;
+  padding: 6px 0;
+  font-size: 13px;
+}
+.plates .plate {
+  background: #f0d24a;
+  color: #111;
+  padding: 1px 8px;
+  border-radius: 3px;
+  letter-spacing: 0.14em;
+  font-weight: 700;
+}
+
+.log-panel {
+  margin: 0 22px 22px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 12px 16px;
+}
+.log-panel h2 { margin: 0 0 8px; font-size: 13px; letter-spacing: 0.08em; color: var(--muted); }
+#events { list-style: none; margin: 0; padding: 0; max-height: 220px; overflow: auto; }
+#events li {
+  display: grid;
+  grid-template-columns: 88px 130px 1fr;
+  gap: 10px;
+  font-size: 12px;
+  padding: 5px 0;
+  border-bottom: 1px solid #1b242e;
+  font-variant-numeric: tabular-nums;
+}
+#events .sev-critical { color: var(--red); }
+#events .sev-warning { color: var(--amber); }
+#events .sev-info { color: var(--cyan); }
+
+.flash { outline: 2px solid var(--red); }
+
+@media (max-width: 1100px) {
+  .grid { grid-template-columns: 1fr; }
+  .mosaic { grid-template-columns: repeat(2, 1fr); }
+}
