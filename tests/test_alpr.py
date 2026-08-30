@@ -21,3 +21,18 @@ def test_alpr_reads_bus_104_from_mock_rtsp_frame():
     assert plate in texts
     events = interpret_alpr(vehicles, plates, reads)
     assert events[0].payload["plate"] == plate
+
+
+def test_fragment_plates_are_dropped():
+    from bus_vision.types import Detection, InferenceResult
+
+    empty = InferenceResult(model_id="vehicle", camera_id="cam_10", timestamp=0)
+    plate = InferenceResult(
+        model_id="plate",
+        camera_id="cam_10",
+        timestamp=0,
+        detections=[Detection(label="plate", confidence=0.9, x1=0, y1=0, x2=10, y2=10)],
+    )
+    det = plate.detections[0]
+    events = interpret_alpr(empty, plate, [(det, "K"), (det, "I"), (det, "BUS-104")])
+    assert [e.payload["plate"] for e in events] == ["BUS-104"]

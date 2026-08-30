@@ -15,7 +15,7 @@ def interpret_alpr(
 ) -> list[BusEvent]:
     events: list[BusEvent] = []
     for det, text in ocr_texts:
-        if not text:
+        if not _plausible_plate(text):
             continue
         events.append(
             BusEvent(
@@ -35,6 +35,13 @@ def interpret_alpr(
             )
         )
     return events
+
+
+def _plausible_plate(text: str) -> bool:
+    cleaned = text.strip().upper()
+    if len(cleaned) < 4:
+        return False
+    return any(ch.isdigit() for ch in cleaned)
 
 
 def read_plates_from_frame(
