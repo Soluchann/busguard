@@ -10,7 +10,7 @@ import numpy as np
 from bus_vision.inference.font import plate_size, render_text
 from bus_vision.types import GestureLabel
 
-# BGR colors the mock Hailo heads key off.
+# BGR colors the mock inference heads key off.
 COLOR_SEATED = (40, 200, 40)
 COLOR_STANDING = (0, 140, 255)
 COLOR_AGGRESSIVE = (40, 40, 220)

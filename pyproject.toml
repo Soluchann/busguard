@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "bus-vision"
 version = "0.1.0"
-description = "School-bus edge AI video platform: ingest → process → Hailo inference → output"
+description = "School-bus edge AI video platform: ingest → process → inference → output"
 readme = "README.md"
 requires-python = ">=3.11"
 dependencies = [
@@ -22,7 +22,6 @@ dependencies = [
 
 [project.optional-dependencies]
 dev = ["pytest", "httpx"]
-hailo = []
 
 [project.scripts]
 bus-vision = "bus_vision.cli:main"

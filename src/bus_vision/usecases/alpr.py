@@ -49,7 +49,7 @@ def read_plates_from_frame(
     frame: Frame,
     plate_result: InferenceResult,
 ) -> list[tuple[Detection, str]]:
-    """Crop each plate box and run the OCR head (Hailo or mock)."""
+    """Crop each plate box and run the OCR head."""
     bgr = frame_to_bgr(frame)
     out: list[tuple[Detection, str]] = []
     for det in plate_result.detections:

@@ -34,7 +34,7 @@ def to_model_tensor(
     height: int,
     fmt: str = "rgb",
 ) -> np.ndarray:
-    """Format a captured frame for Hailo (or the mock backend)."""
+    """Resize and reformat a captured frame for the inference backend."""
     bgr = frame_to_bgr(frame)
     boxed, _, _, _ = letterbox(bgr, width, height)
     if fmt == "bgr":

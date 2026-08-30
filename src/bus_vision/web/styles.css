@@ -41,7 +41,7 @@ body {
   letter-spacing: 0.12em;
 }
 .pill.mock { color: var(--amber); border-color: #5a4310; }
-.pill.hailo { color: var(--green); border-color: #1e5a3c; }
+.pill.chip { color: var(--green); border-color: #1e5a3c; }
 
 .grid {
   display: grid;

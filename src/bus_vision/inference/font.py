@@ -1,6 +1,6 @@
 """5x7 bitmap font used by mock ALPR scenes and the mock OCR head.
 
-Production Hailo OCR replaces `read_plate`. The font is intentionally tiny and
+Chip OCR replaces `read_plate` in production. The font is intentionally tiny and
 high-contrast so the mock path is deterministic in tests.
 """
 

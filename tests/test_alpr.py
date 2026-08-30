@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from bus_vision.config import default_config
-from bus_vision.inference.mock_hailo import MockHailoBackend
+from bus_vision.inference.mock import MockBackend
 from bus_vision.ingest.scenes import alpr_plate_for, render_alpr
 from bus_vision.types import Frame, PixelFormat
 from bus_vision.usecases.alpr import interpret_alpr, read_plates_from_frame
@@ -9,7 +9,7 @@ from bus_vision.usecases.alpr import interpret_alpr, read_plates_from_frame
 
 def test_alpr_reads_bus_104_from_mock_rtsp_frame():
     cfg = default_config()
-    backend = MockHailoBackend(cfg)
+    backend = MockBackend(cfg)
     plate = alpr_plate_for("cam_10")
     bgr = render_alpr("cam_10", 4.0, 1280, 720, plate)
     frame = Frame("cam_10", 4.0, 1280, 720, PixelFormat.BGR, bgr)

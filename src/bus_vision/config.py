@@ -11,31 +11,29 @@ from bus_vision.types import IngestKind, UseCaseId
 ROOT = Path(__file__).resolve().parents[2]
 
 
-class HailoModelConfig(BaseModel):
-    """One Hailo HEF and the tensor shape it expects."""
+class ModelSpec(BaseModel):
+    """Input tensor the process stage should produce for a model head."""
 
-    hef: str = ""
     width: int = 640
     height: int = 640
     format: str = "rgb"
 
 
-class HailoConfig(BaseModel):
-    device: str = "auto"
-    models: dict[str, HailoModelConfig] = Field(
-        default_factory=lambda: {
-            "activity": HailoModelConfig(),
-            "vehicle": HailoModelConfig(),
-            "plate": HailoModelConfig(),
-            "ocr": HailoModelConfig(width=256, height=64, format="gray"),
-        }
-    )
+def default_models() -> dict[str, ModelSpec]:
+    return {
+        "activity": ModelSpec(),
+        "vehicle": ModelSpec(),
+        "plate": ModelSpec(),
+        "ocr": ModelSpec(width=256, height=64, format="gray"),
+    }
 
 
 class InferenceConfig(BaseModel):
-    # "mock" uses synthetic CV. "hailo" loads hailo_platform + HEFs.
+    # "mock" runs on synthetic CV. "chip" is your company accelerator.
     backend: str = "mock"
-    hailo: HailoConfig = Field(default_factory=HailoConfig)
+    models: dict[str, ModelSpec] = Field(default_factory=default_models)
+    # Opaque settings for ChipBackend (weights path, device id, …). Unused by mock.
+    chip: dict[str, Any] = Field(default_factory=dict)
 
 
 class CameraConfig(BaseModel):
@@ -46,11 +44,8 @@ class CameraConfig(BaseModel):
     width: int = 640
     height: int = 360
     fps: float = 10.0
-    # Analog: V4L2 device when mock is false
     device: str | None = None
-    # File ingest
     path: str | None = None
-    # RTSP ingest
     uri: str | None = None
 
 

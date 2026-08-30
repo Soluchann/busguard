@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from bus_vision.config import default_config
-from bus_vision.inference.mock_hailo import MockHailoBackend
+from bus_vision.inference.mock import MockBackend
 from bus_vision.ingest.scenes import render_stop_arm
 from bus_vision.types import Frame, PixelFormat
 from bus_vision.usecases.edge_reviewing import EdgeReviewer
@@ -14,7 +14,7 @@ def _frame(t: float, violation: bool) -> Frame:
 
 def test_passing_vehicle_is_a_violation():
     cfg = default_config()
-    backend = MockHailoBackend(cfg)
+    backend = MockBackend(cfg)
     reviewer = EdgeReviewer()
     reviewer.start(0.0)
     events = []
@@ -29,7 +29,7 @@ def test_passing_vehicle_is_a_violation():
 
 def test_stopping_vehicle_is_not_a_violation():
     cfg = default_config()
-    backend = MockHailoBackend(cfg)
+    backend = MockBackend(cfg)
     reviewer = EdgeReviewer()
     reviewer.start(0.0)
     events = []

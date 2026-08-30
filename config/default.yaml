@@ -1,31 +1,27 @@
 bus_id: BUS-001
 
 inference:
-  # Switch to hailo when the chip and HEFs are on the box.
+  # mock = software stand-in. chip = your company accelerator (see inference/chip.py).
   backend: mock
-  hailo:
-    device: auto
-    models:
-      activity:
-        hef: /opt/hailo/hefs/activity.hef
-        width: 640
-        height: 640
-        format: rgb
-      vehicle:
-        hef: /opt/hailo/hefs/vehicle.hef
-        width: 640
-        height: 640
-        format: rgb
-      plate:
-        hef: /opt/hailo/hefs/plate.hef
-        width: 640
-        height: 640
-        format: rgb
-      ocr:
-        hef: /opt/hailo/hefs/ocr.hef
-        width: 256
-        height: 64
-        format: gray
+  models:
+    activity:
+      width: 640
+      height: 640
+      format: rgb
+    vehicle:
+      width: 640
+      height: 640
+      format: rgb
+    plate:
+      width: 640
+      height: 640
+      format: rgb
+    ocr:
+      width: 256
+      height: 64
+      format: gray
+  # Opaque bag read by ChipBackend — put device paths / weight files here.
+  chip: {}
 
 runtime:
   tick_hz: 10

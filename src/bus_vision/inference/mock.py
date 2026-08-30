@@ -1,8 +1,7 @@
-"""Color-keyed mock of Hailo heads.
+"""On-CPU stand-in for the company chip.
 
-The mock is not a toy random generator: it runs cheap CV on the same frames the
-real chip would see, so ingest → process → infer → use-case is a real path.
-Replace this class with HailoBackend when HEFs are on the box.
+Runs cheap CV on the same frames the NPU would see so ingest → process →
+infer → use-case is a real path. Replace by implementing ChipBackend.
 """
 
 from __future__ import annotations
@@ -27,7 +26,7 @@ _BLUE_CAR = ((90, 40, 40), (130, 255, 255))
 _YELLOW = ((20, 80, 120), (40, 255, 255))
 
 
-class MockHailoBackend(InferenceBackend):
+class MockBackend(InferenceBackend):
     name = "mock"
 
     def __init__(self, cfg: AppConfig) -> None:
