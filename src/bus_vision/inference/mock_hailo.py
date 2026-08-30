@@ -43,7 +43,7 @@ class MockHailoBackend(InferenceBackend):
         elif model_id == "plate":
             dets = self._plates(bgr)
         elif model_id == "ocr":
-            dets = self._ocr(tensor if tensor.ndim == 2 else bgr)
+            dets = self._ocr(bgr)
         else:
             raise KeyError(model_id)
         ms = (time.perf_counter() - t0) * 1000
